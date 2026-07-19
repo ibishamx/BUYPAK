@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Safely patch window.fetch and globalThis.fetch so that libraries trying to reassign or polyfill it (like formdata-polyfill) won't crash the application in sandboxed iframe environments
+      (function() {
+        try {
+          var originalFetch = window.fetch || (typeof globalThis !== 'undefined' ? globalThis.fetch : null);
+          if (originalFetch) {
+            var customFetch = originalFetch;
+            var patchObj = function(obj) {
+              if (!obj) return;
+              try {
+                Object.defineProperty(obj, 'fetch', {
+                  get: function() { return customFetch; },
+                  set: function(val) { customFetch = val; },
+                  configurable: true,
+                  enumerable: true
+                });
+              } catch (e) {
+                try {
+                  obj.fetch = customFetch;
+                } catch (e2) {}
+              }
+            };
+            patchObj(window);
+            if (typeof globalThis !== 'undefined') {
+              patchObj(globalThis);
+            }
+          }
+        } catch (e) {
+          console.warn('Failed to patch window.fetch:', e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

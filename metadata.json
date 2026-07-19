@@ -1,0 +1,6 @@
+{
+  "name": "BuyPak",
+  "description": "Pakistan's premium Shopify alternative for local merchants. Launch, visually customize, and automate your store with Cash on Delivery (COD), integrated courier tracking, WhatsApp communication, and granular ad-expense profit calculations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
